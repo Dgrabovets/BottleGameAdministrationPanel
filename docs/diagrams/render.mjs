@@ -1,4 +1,4 @@
-// Renders admin-request-path.svg and admin-request-path-light.svg to 2x PNGs with headless Edge.
+// Renders admin-request-path.svg to a 2x PNG with headless Edge. The corners stay transparent.
 // Usage: node render.mjs <folder with JetBrainsMono[wght].ttf and IBMPlexSans[wdth,wght].ttf>
 // Needs Windows with Microsoft Edge
 import { execFileSync } from "node:child_process";
@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const EDGE =
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const DIAGRAMS = ["admin-request-path", "admin-request-path-light"];
+const DIAGRAMS = ["admin-request-path"];
 
 const fonts = process.argv[2];
 if (!fonts) throw new Error("Pass the fonts folder: node render.mjs <folder>");
@@ -52,6 +52,7 @@ body{margin:0}svg{display:block}</style>${readFileSync(file(`${diagram}.svg`), "
       "--force-device-scale-factor=2",
       "--window-size=1200,760",
       "--virtual-time-budget=5000",
+      "--default-background-color=00000000",
       `--screenshot=${file(`${diagram}.png`)}`,
       pathToFileURL(html).href,
     ],

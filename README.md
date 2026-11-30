@@ -3,11 +3,7 @@
   <img src="docs/header-light.svg" alt="Bottle Game Administration Panel" width="100%">
 </picture>
 
-<div align="center">
-
 # Bottle Game Admin Panel
-
-**Back office for a Telegram mini-app game: watch the economy, review withdrawals, moderate players.**
 
 [![CI](https://github.com/Dgrabovets/BottleGameAdministrationPanel/actions/workflows/ci.yml/badge.svg)](https://github.com/Dgrabovets/BottleGameAdministrationPanel/actions/workflows/ci.yml)
 [![Dependency audit](https://github.com/Dgrabovets/BottleGameAdministrationPanel/actions/workflows/security.yml/badge.svg)](https://github.com/Dgrabovets/BottleGameAdministrationPanel/actions/workflows/security.yml)
@@ -17,9 +13,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-4a5260?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-4a5260?logo=tailwindcss&logoColor=white)
 
-https://github.com/user-attachments/assets/148bd9ce-f4e7-47cd-92a2-aec549532ca7
+Back office for a Telegram mini-app game: watch the economy, review withdrawals, moderate players.
 
-</div>
+https://github.com/user-attachments/assets/148bd9ce-f4e7-47cd-92a2-aec549532ca7
 
 The dashboard for [Bottle Game API](https://github.com/Dgrabovets/BottleGameAPI), the payment and game backend of a Telegram mini-app. Moderators and admins use it to follow income and deposits, approve or reject withdrawals, search and ban players, and tune the game parameters. It is a portfolio project: it runs against the API's demo mode with demo data and never touches real money.
 
@@ -59,12 +55,9 @@ Demo data from a local Bottle Game API.
 
 ## How it talks to the API
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/admin-request-path.png">
-  <img src="docs/diagrams/admin-request-path-light.png" alt="Admin request path. Sign in: the browser posts the login and password to /api/auth/login, the Next.js server forwards them to the API and stores the returned JWT in an httpOnly cookie. Data: each request goes with that cookie through the middleware and the /api/backend proxy, which adds the Bearer token and calls the API; the API checks the token and the role and reads PostgreSQL" width="100%">
-</picture>
+<img src="docs/diagrams/admin-request-path.png" alt="Admin request path. Sign in: the browser posts the login and password to /api/auth/login, the Next.js server forwards them to the API and stores the returned JWT in an httpOnly cookie. Data: each request goes with that cookie through the middleware and the /api/backend proxy, which adds the Bearer token and calls the API; the API checks the token and the role and reads PostgreSQL" width="100%">
 
-The sources of the diagram are `docs/diagrams/admin-request-path.svg` and `admin-request-path-light.svg`; `node docs/diagrams/render.mjs <fonts folder>` renders both PNGs. The script runs on Windows with Microsoft Edge in its default folder, and the fonts folder must contain `JetBrainsMono[wght].ttf` and `IBMPlexSans[wdth,wght].ttf` (the variable files of [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)).
+The source of the diagram is `docs/diagrams/admin-request-path.svg`; `node docs/diagrams/render.mjs <fonts folder>` renders the PNG. The script runs on Windows with Microsoft Edge in its default folder, and the fonts folder must contain `JetBrainsMono[wght].ttf` and `IBMPlexSans[wdth,wght].ttf` (the variable files of [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)).
 
 The browser never receives the API token and never calls the API directly.
 
