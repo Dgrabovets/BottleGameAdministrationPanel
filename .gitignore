@@ -28,3 +28,4 @@ docs/demo/admin-panel-demo.mp4
 docs/demo/*.gif
 docs/demo/source/public/
 docs/demo/source/node_modules/
+.claude/

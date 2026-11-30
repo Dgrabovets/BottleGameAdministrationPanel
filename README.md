@@ -31,8 +31,6 @@ The dashboard for [Bottle Game API](https://github.com/Dgrabovets/BottleGameAPI)
 
 ## Screenshots
 
-Demo data from a local Bottle Game API.
-
 | Dashboard | Players | Withdrawals |
 |---|---|---|
 | ![Dashboard](docs/screenshots/dashboard.jpg) | ![Players](docs/screenshots/players.jpg) | ![Withdrawals](docs/screenshots/withdrawals.jpg) |
@@ -56,8 +54,6 @@ Demo data from a local Bottle Game API.
 ## How it talks to the API
 
 <img src="docs/diagrams/admin-request-path.png" alt="Admin request path. Sign in: the browser posts the login and password to /api/auth/login, the Next.js server forwards them to the API and stores the returned JWT in an httpOnly cookie. Data: each request goes with that cookie through the middleware and the /api/backend proxy, which adds the Bearer token and calls the API; the API checks the token and the role and reads PostgreSQL" width="100%">
-
-The source of the diagram is `docs/diagrams/admin-request-path.svg`; `node docs/diagrams/render.mjs <fonts folder>` renders the PNG. The script runs on Windows with Microsoft Edge in its default folder, and the fonts folder must contain `JetBrainsMono[wght].ttf` and `IBMPlexSans[wdth,wght].ttf` (the variable files of [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)).
 
 The browser never receives the API token and never calls the API directly.
 
@@ -131,26 +127,6 @@ docs/
   screenshots/    images used in this README and in the demo video
   diagrams/       source and image of the request path diagram
   demo/           the Remotion project that renders the demo video
-```
-
-## Demo video
-
-The 36-second walkthrough at the top is hosted as a GitHub attachment, so the repository stays small. It was rendered at 60 frames per second with [Remotion](https://www.remotion.dev/) from screenshots of the running panel and recolored afterwards. `docs/demo/source` holds a newer composition, which renders a different video, and the script that captures new screenshots through Chrome DevTools Protocol.
-
-To capture new screenshots, start the panel on `http://localhost:3000` against the demo API and run the script (Windows, Google Chrome in its default folder, Node.js 22 or newer):
-
-```bash
-node docs/demo/source/capture-screenshots.mjs <spare folder> <frames folder> <temporary Chrome profile folder>
-```
-
-It writes PNG files to the frames folder. The first folder is created but stays empty, and the profile folder is **deleted** at the start. The script does not update `docs/screenshots`: to refresh it, convert the `dashboard`, `players`, `player`, `withdrawals`, `deposits` and `settings` frames to JPEG and copy them there.
-
-To render the composition, create `docs/demo/source/public` with the images from `docs/screenshots`, `Satoshi-Medium.woff2` and `Satoshi-Bold.woff2` from `frontend/src/fonts`, and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) saved as `JetBrainsMono.ttf` and `IBMPlexSans.ttf` (the variable files). Then run:
-
-```bash
-cd docs/demo/source
-npm install
-npx remotion render src/index.ts AdminDemo ../admin-panel-demo.mp4
 ```
 
 ## License
