@@ -22,7 +22,7 @@ The dashboard for [Bottle Game API](https://github.com/Dgrabovets/BottleGameAPI)
 ## Highlights
 
 - **Dashboard with live numbers.** Total player balance, income, deposits, number of players and withdrawals in progress, plus charts for any date range. It refreshes every 5 seconds.
-- **Withdrawals under control.** Approve or reject a request. A status can change only once, the API enforces it.
+- **Withdrawals under control.** Approve or reject a request. A status can change only once, and the API enforces it.
 - **Player moderation.** Search by Telegram id or name, ban and unban with a reason, and open a profile with rounds, transactions and referrals. Players, deposits and withdrawals load page by page.
 - **Game tuning.** Edit win chances, multipliers and boosts, and set the lower threshold of the application balance.
 - **Roles.** Admins see everything. Moderators work with withdrawals, deposits and players: they approve or reject withdrawals and ban or unban players. They cannot edit player profiles, and they do not see the dashboard statistics, the game settings or the staff list. The API enforces the same rules.
@@ -133,5 +133,5 @@ docs/
 
 The code is under the [MIT License](LICENSE). Two parts come from others and are not covered by it:
 
-- The layout started from the free [NextAdmin](https://nextadmin.co/) template by [NextAdminHQ](https://github.com/NextAdminHQ/nextjs-admin-dashboard). Unused template pages, components and images have been removed, and the parts the panel still uses, such as the layout, the theme and the shared components, have been adapted for this project. The authors describe the template as free and open source, but its repository has no licence file, so whatever remains of it stays under their terms.
+- The layout started from the free [NextAdmin](https://nextadmin.co/) template by [NextAdminHQ](https://github.com/NextAdminHQ/nextjs-admin-dashboard). Unused template pages, components and images have been removed, and the parts the panel still uses, such as the layout, the theme and the shared components, have been adapted for this project. The authors describe the template as free and open source, but its repository has no license file, so whatever remains of it stays under their terms.
 - The Satoshi font in `frontend/src/fonts` is copyright Indian Type Foundry and comes under the [Fontshare terms](https://fontshare.com/terms).
